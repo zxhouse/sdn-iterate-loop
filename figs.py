@@ -205,6 +205,27 @@ def ctrlcost():
     fig.savefig(f"{OUT}/fig_ctrlcost.pdf", bbox_inches="tight")
 
 
+def winval():
+    """Validation of the short window: 1 s vs 5 s means, bank vs 5 s means, noise per window."""
+    rows = [json.loads(l) for l in open("data/window_validation.jsonl")]
+    xs = sorted({r["x"] for r in rows}); W = [1, 3, 5]
+    by = {}
+    for r in rows: by.setdefault((r["x"], r["win"]), []).append(r["u"])
+    bank = {r["x"]: r["bank_u"] for r in rows}
+    M = {w: np.array([np.mean(by[(x, w)]) for x in xs]) for w in W}
+    fig, ax = plt.subplots(1, 3, figsize=(7.4, 2.5))
+    lim = [0.3, 0.9]
+    for k, (a, b, xl, yl, t) in enumerate([(M[1], M[5], "mean utility, 1 s window (0–1)", "mean utility, 5 s window (0–1)", "(a) 1 s vs 5 s"),
+                                           (np.array([bank[x] for x in xs]), M[5], "bank mean utility $U$ (0–1)", "mean utility, 5 s window (0–1)", "(b) bank vs 5 s")]):
+        ax[k].scatter(a, b, s=8, color="#1f4e79", zorder=3); ax[k].plot(lim, lim, color="#999", lw=0.8, ls="--")
+        ax[k].set_xlim(lim); ax[k].set_ylim(lim); ax[k].set_xlabel(xl); ax[k].set_ylabel(yl)
+        ax[k].set_title(t, fontsize=8, loc="left")
+    sd = [np.sqrt(np.mean([np.var(by[(x, w)], ddof=1) for x in xs])) for w in W]
+    ax[2].bar([str(w) for w in W], sd, color="#1f4e79", width=0.55)
+    ax[2].set_xlabel("transfer window (s)"); ax[2].set_ylabel("pooled sd of one test (utility, 0–1)")
+    ax[2].set_title("(c) noise vs window", fontsize=8, loc="left")
+    fig.tight_layout(); fig.savefig(_os.path.join(FIGDIR, "fig_window_validation.pdf"), bbox_inches="tight")
+
 if __name__ == "__main__":
     for f in sys.argv[1:]:
         globals()[f](); print(f, "ok")
