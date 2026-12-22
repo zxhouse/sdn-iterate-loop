@@ -1,0 +1,6 @@
+10 {'cpu_ms_per_test': 0.424, 'peak_kib': 142.316, 'shipped': 0.997, 'tests_to_95': 97.083, 'n_proto': 196.583, 'reached_95': 1.0}
+14 {'cpu_ms_per_test': 0.283, 'peak_kib': 179.909, 'shipped': 0.95, 'tests_to_95': 202.417, 'n_proto': 201.0, 'reached_95': 1.0}
+20 {'cpu_ms_per_test': 0.301, 'peak_kib': 202.351, 'shipped': 0.966, 'tests_to_95': 329.5, 'n_proto': 201.0, 'reached_95': 1.0}
+30 {'cpu_ms_per_test': 0.333, 'peak_kib': 248.215, 'shipped': 0.96, 'tests_to_95': 453.667, 'n_proto': 201.0, 'reached_95': 1.0}
+40 {'cpu_ms_per_test': 0.377, 'peak_kib': 271.12, 'shipped': 0.929, 'tests_to_95': 793.167, 'n_proto': 201.0, 'reached_95': 0.5}
+60 {'cpu_ms_per_test': 0.497, 'peak_kib': 309.909, 'shipped': 0.867, 'tests_to_95': 1001.0, 'n_proto': 201.0, 'reached_95': 0.0}

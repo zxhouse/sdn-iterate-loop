@@ -42,6 +42,28 @@ Run all scripts from the repository root (paths such as `data/bank.jsonl` are re
 | `zoo/` | GraphML files from the Internet Topology Zoo used for the landscapes and the GÉANT testbed. |
 | `data/logs/` | Logs of the measurement campaigns. |
 
+## Review round 1 (December 2026)
+
+The revision added the analyses below. All run from `data/` and `results/` without a testbed, except the two live measurements.
+
+| Script | What it does | Output |
+|---|---|---|
+| `baselines2.py`, `run_baselines2.py tune\|small\|geant\|zoo` | successive halving, racing, GP-BO (with and without the twin as prior mean), Q-learning, REINFORCE: tuning on the Zoo tuning landscapes, plain and cross-validated replay on both testbeds, Zoo landscapes | `results/tuned_baselines2.json`, `results/baselines2_*.json` |
+| `cv_geant_all.py` | cross-validated replay of the twelve original policies on GÉANT over all six two-and-two splits | `results/cv_geant_all.json` |
+| `combined_table.py` | Table 5 of the paper (all eighteen policies) with Holm-adjusted paired t-tests | `results/combined.json` |
+| `review_analyses.py loopparams` | sensitivity of the loop to its own settings | `results/loopparams.json` |
+| `review_analyses.py weights` | sensitivity to the utility weights (twin recomputed) | `results/weights.json` |
+| `review_analyses.py drift` | de-trended passes and excluded fourth pass | `results/drift_passes.json` |
+| `review_analyses.py holm` | Holm-adjusted comparisons of the original policies | `results/holm.json` |
+| `review_analyses.py structq` | twin fidelity with structured errors | `results/structq.json` |
+| `review_analyses.py restartstale`, `restart`, `restartblind` | change of traffic regime: stale twin, re-synchronised twin, detection with restart | `results/restart*.json` |
+| `review_analyses.py scale` | CPU time, memory and tests to 95% for frames of 10 to 60 knobs | `results/scale.json` |
+| `reconfig_disruption.py` (live, small testbed) | packet loss and interruption during 180 configuration changes | `data/reconfig_disruption.jsonl` |
+| `geant_install_latency.py` (live, GÉANT testbed) | deployment latency of 240 configuration changes | `data/geant_install.jsonl` |
+| `datapath_capacity.py` (live, small testbed) | CPU shares during tests and unshaped datapath throughput | `results/datapath_capacity.json` |
+
+Console logs of these runs are in `results/logs_review/`. The regime-change masks used in the paper are stored in `results/restart_stale.json`; `restart` and `restartblind` read them from there.
+
 ## Running the testbeds (optional)
 
 Needed only to collect new measurements. Requirements: Linux with network namespaces, veth pairs and TBF qdiscs; Open vSwitch 3.x (userspace `netdev` datapath, no kernel module); iperf3, iproute2, ethtool, ping; root privileges. The data in this repository were collected with Open vSwitch 3.3.9, iperf3 3.16 and Python 3.13.

@@ -1,0 +1,2 @@
+geant plain {'loop': 98.4, 'ucb_screen': 98.5, 'measure_once': 97.2, 'twin_only': 94.4, 'sh': 89.4, 'sh_twin': 98.4, 'racing': 88.6, 'gpbo': 86.9, 'gpbo_twin': 98.4, 'qlearn': 95.7, 'reinforce': 96.8}
+geant cv {'loop': 92.5, 'ucb_screen': 92.4, 'measure_once': 91.8, 'twin_only': 93.0, 'sh': 83.7, 'sh_twin': 92.5, 'racing': 84.2, 'gpbo': 84.8, 'gpbo_twin': 92.6, 'qlearn': 91.1, 'reinforce': 91.6}

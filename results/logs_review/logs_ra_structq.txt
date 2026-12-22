@@ -1,0 +1,9 @@
+knob 0.25 {'twin_only': 99.34, 'twin_validate': 99.53, 'loop': 99.25, 'measure_once': 98.54, 'ucb_screen': 99.5}
+knob 0.5 {'twin_only': 98.55, 'twin_validate': 99.32, 'loop': 99.18, 'measure_once': 98.46, 'ucb_screen': 99.45}
+knob 1.0 {'twin_only': 98.23, 'twin_validate': 99.1, 'loop': 99.04, 'measure_once': 98.55, 'ucb_screen': 99.31}
+smooth 0.25 {'twin_only': 99.25, 'twin_validate': 99.51, 'loop': 99.39, 'measure_once': 98.45, 'ucb_screen': 99.55}
+smooth 0.5 {'twin_only': 98.46, 'twin_validate': 99.11, 'loop': 99.27, 'measure_once': 98.4, 'ucb_screen': 99.41}
+smooth 1.0 {'twin_only': 97.5, 'twin_validate': 98.7, 'loop': 99.02, 'measure_once': 98.46, 'ucb_screen': 99.19}
+top 0.25 {'twin_only': 98.42, 'twin_validate': 99.45, 'loop': 99.25, 'measure_once': 98.47, 'ucb_screen': 99.56}
+top 0.5 {'twin_only': 98.15, 'twin_validate': 98.93, 'loop': 99.13, 'measure_once': 98.51, 'ucb_screen': 99.33}
+top 1.0 {'twin_only': 97.65, 'twin_validate': 98.5, 'loop': 98.91, 'measure_once': 98.39, 'ucb_screen': 99.14}

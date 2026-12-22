@@ -1,0 +1,10 @@
+{
+ "cpu_share_during_tests": {
+  "iperf3": 0.044708947132786,
+  "ping": 0.0,
+  "ovs-vswitchd": 0.3683110046823945
+ },
+ "n_cpus": 2,
+ "unshaped_mbps_P1": 458.8717574654567,
+ "unshaped_mbps_P5": 275.2327961632017
+}

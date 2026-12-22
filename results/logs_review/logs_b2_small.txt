@@ -1,0 +1,3 @@
+small plain 100 {'loop': 95.7, 'ucb_screen': 95.2, 'measure_once': 93.5, 'twin_only': 92.2, 'sh': 90.6, 'sh_twin': 92.8, 'racing': 90.0, 'gpbo': 90.5, 'gpbo_twin': 97.0, 'qlearn': 91.2, 'reinforce': 94.8}
+small plain 300 {'loop': 98.5, 'ucb_screen': 97.3, 'measure_once': 95.4, 'twin_only': 92.2, 'sh': 92.2, 'sh_twin': 93.2, 'racing': 91.0, 'gpbo': 91.3, 'gpbo_twin': 98.2, 'qlearn': 93.3, 'reinforce': 95.5}
+small cv {'loop': 87.7, 'ucb_screen': 86.9, 'measure_once': 88.0, 'twin_only': 88.3, 'sh': 83.7, 'sh_twin': 84.3, 'racing': 83.7, 'gpbo': 82.2, 'gpbo_twin': 87.2, 'qlearn': 87.4, 'reinforce': 88.5}

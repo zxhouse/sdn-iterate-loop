@@ -1,0 +1,13 @@
+default (3 leaders, 5 ideas, prior 0.5/0.08, r<=2) 98.58 87.86
+leaders re-tested per round = 1 98.71 87.52
+leaders re-tested per round = 2 98.03 87.71
+leaders re-tested per round = 5 97.81 87.66
+ideas per round = 2 97.14 86.95
+ideas per round = 10 98.43 87.64
+ideas per round = 20 98.57 87.84
+variant radius r <= 1 97.33 86.11
+variant radius r <= 3 98.49 87.88
+prior mean 0.3 98.69 87.44
+prior mean 0.7 98.6 87.37
+prior var 0.02 98.27 87.6
+prior var 0.32 98.56 87.61

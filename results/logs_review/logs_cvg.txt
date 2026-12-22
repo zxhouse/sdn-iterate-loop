@@ -1,0 +1,1 @@
+{'random': (91.7, -0.8), 'hill': (91.9, -0.59), 'eps': (91.1, -1.41), 'ucb': (92.1, -0.41), 'ucb_screen': (92.7, 0.22), 'thompson': (91.3, -1.19), 'measure_once': (91.8, -0.68), 'twin_only': (93.0, 0.53), 'twin_validate': (92.2, -0.26), 'loop_blind': (91.4, -1.07), 'loop': (92.5, 0.0), 'loop_twinstart': (92.4, -0.13)}

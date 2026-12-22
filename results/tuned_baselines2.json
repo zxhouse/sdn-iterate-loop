@@ -1,0 +1,25 @@
+{
+ "sh": [
+  64,
+  false
+ ],
+ "sh_twin": [
+  16,
+  false
+ ],
+ "racing": [
+  32,
+  2.0,
+  false
+ ],
+ "gpbo": 4.0,
+ "gpbo_twin": 4.0,
+ "qlearn": [
+  0.2,
+  0.5
+ ],
+ "reinforce": [
+  1.0,
+  10
+ ]
+}
