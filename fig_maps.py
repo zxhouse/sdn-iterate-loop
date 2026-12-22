@@ -7,7 +7,7 @@ _os.makedirs(PNGDIR, exist_ok=True)
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt, numpy as np, networkx as nx, json, math, sys
 import icons as I
-plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 7})
+plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 8.5})
 SCR = PNGDIR
 CAPITAL = {"IS": (64.1, -21.9), "IE": (53.3, -6.3), "UK": (51.5, -0.1), "NO": (59.9, 10.8), "SE": (59.3, 18.1),
            "FI": (60.2, 24.9), "EE": (59.4, 24.8), "LV": (56.9, 24.1), "LT": (54.7, 25.3), "RU": (55.8, 37.6),
@@ -64,7 +64,7 @@ def geant():
     for n in G.nodes:
         x, y = pos[n]
         I.switch(ax, x, y, s=1.15, ms=3.2)
-        ax.text(x, y + 0.42, lab[n], ha="center", va="bottom", fontsize=5.6, color="#222", zorder=8)
+        ax.text(x, y + 0.42, lab[n], ha="center", va="bottom", fontsize=7.0, color="#222", zorder=8)
     # hosts at PoPs with demand endpoints, probe and cross-traffic
     for n, l in ends.items():
         x, y = pos[n]
@@ -75,17 +75,17 @@ def geant():
         x, y = pos[u]; I.host(ax, x - 0.95, y + 0.6, s=1.4, fc="#ffe9c7")
     xs = [p[0] for p in pos.values()]; ys = [p[1] for p in pos.values()]
     cx, cy = min(xs) + 1.5, min(ys) + 2.0
-    I.controller(ax, cx, cy, s=2.2, label="SDN controller\n(OpenFlow 1.3 to all 40 switches)", fs=6.3)
+    I.controller(ax, cx, cy, s=2.2, label="SDN controller\n(OpenFlow 1.3 to all 40 switches)", fs=7.6)
     # legend
     lx, ly = min(xs) + 6.0, min(ys) - 1.6
     items = [("#9aaabb", "-", 1.2, "backbone link (TBF, 4.9 Mb/s)"), ("#c0504d", "-", 3.0, "link with uncontrolled cross-traffic"),
              ("#c98a2b", (0, (4, 2)), 1.3, "link in a sleep group"), ("#2e8b57", (0, (1, 1.5)), 1.0, "alternative path of a reroute knob")]
     for i, (c, ls, lw, t) in enumerate(items):
         xx, yy = lx + (i % 2) * 14, ly - (i // 2) * 1.1
-        ax.plot([xx, xx + 1.6], [yy] * 2, color=c, ls=ls, lw=lw); ax.text(xx + 2.0, yy, t, va="center", fontsize=6.2)
+        ax.plot([xx, xx + 1.6], [yy] * 2, color=c, ls=ls, lw=lw); ax.text(xx + 2.0, yy, t, va="center", fontsize=7.6)
     for i, (fc, t) in enumerate([("#e8eef5", "demand source/sink (iperf3)"), ("#dff0e0", "latency probe end"), ("#ffe9c7", "cross-traffic source")]):
         xx, yy = lx + i * 12.5, ly - 2.4
-        I.host(ax, xx + 0.8, yy + 0.1, s=1.4, fc=fc); ax.text(xx + 2.0, yy, t, va="center", fontsize=6.2)
+        I.host(ax, xx + 0.8, yy + 0.1, s=1.4, fc=fc); ax.text(xx + 2.0, yy, t, va="center", fontsize=7.6)
     fig.savefig(_os.path.join(FIGDIR, "fig_geant_testbed.pdf"), bbox_inches="tight")
     fig.savefig(f"{SCR}/geant.png", dpi=110, bbox_inches="tight"); print("geant ok")
 
@@ -107,7 +107,7 @@ def zoo():
         for n in g.nodes:
             I.switch(ax, *pos[n], s=s, ms=1.6)
         ax.set_aspect("equal"); ax.axis("off")
-        ax.set_title(f"{t}\n{g.number_of_nodes()} switches, {g.number_of_edges()} links", fontsize=7)
+        ax.set_title(f"{t}\n{g.number_of_nodes()} switches, {g.number_of_edges()} links", fontsize=8.5)
         ax.set_xlim(xs.min() - s, xs.max() + s); ax.set_ylim(ys.min() - s, ys.max() + s)
     fig.tight_layout()
     fig.savefig(_os.path.join(FIGDIR, "fig_zoo_topologies.pdf"), bbox_inches="tight")

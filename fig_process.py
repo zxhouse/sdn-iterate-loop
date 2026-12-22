@@ -64,6 +64,7 @@ def pipeline():
 
 
 def livetrace(tag="loop#0", bank="small"):
+    plt.rcParams["font.size"] = 9
     import worlds as W, sdnloop as S
     if bank == "small":
         w = W.testbed_world(); T = [json.loads(l) for l in open("data/live_tests.jsonl")]
@@ -83,11 +84,11 @@ def livetrace(tag="loop#0", bank="small"):
     ax[0].scatter(x[~nf], 100 * np.array(ys)[~nf] / us, s=9, marker="s", color="#7a8ea3", label="re-test", zorder=3)
     ax[0].step(x, 100 * np.array(inc_u) / us, where="post", color="#1f4e79", lw=1.6, label="true utility of the incumbent")
     ax[0].axhline(100, color="#999", ls="--", lw=0.8)
-    ax[0].set_ylabel("measured / true utility\n(% of optimum)"); ax[0].tick_params(labelbottom=True); ax[0].set_xlabel("test number (live testbed)", fontsize=7); ax[0].legend(fontsize=6.3, frameon=False, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=3)
+    ax[0].set_ylabel("measured / true utility\n(% of optimum)"); ax[0].tick_params(labelbottom=True); ax[0].set_xlabel("test number (live testbed)", fontsize=8.5); ax[0].legend(fontsize=8, frameon=False, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=3)
     M = np.array([[(c >> i) & 1 for i in range(10)] for c in inc_c]).T
     ax[1].imshow(M, aspect="auto", cmap="Blues", vmin=-0.3, vmax=1.2, extent=(0.5, n + 0.5, 9.5, -0.5), interpolation="nearest")
-    ax[1].set_yticks(range(10)); ax[1].set_yticklabels(names, fontsize=6); ax[1].set_xlabel("test number (live testbed)"); ax[1].set_ylabel("knob")
-    ax[1].set_title("knobs of the incumbent configuration (dark = on)", fontsize=7, loc="left")
+    ax[1].set_yticks(range(10)); ax[1].set_yticklabels(names, fontsize=7.8); ax[1].set_xlabel("test number (live testbed)"); ax[1].set_ylabel("knob")
+    ax[1].set_title("knobs of the incumbent configuration (dark = on)", fontsize=8.5, loc="left")
     ax[1].grid(False)
     fig.tight_layout(); fig.savefig(f"{OUT}/fig_live_trace.pdf", bbox_inches="tight"); fig.savefig(f"{SCR}/trace.png", dpi=110, bbox_inches="tight")
     print("final incumbent", inc_c[-1], round(100 * inc_u[-1] / us, 1), "new", int(nf.sum()), "of", n)
